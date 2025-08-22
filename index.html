@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🔥 حسابات PES الأصلية | بيع حسابات بيس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: #000 url('https://images.unsplash.com/photo-1584837275199-f82811463ab0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      min-height: 100vh;
+      backdrop-filter: brightness(0.4);
+      overflow-x: hidden;
+    }
+
+    .alert-bar {
+      background: linear-gradient(90deg, #e60000, #ffcc00, #e60000);
+      background-size: 200% 100%;
+      animation: shine 3s infinite;
+      color: #000;
+      font-weight: bold;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .alert-bar span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollText 20s linear infinite;
+    }
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes shine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #e60000;
+      position: relative;
+      z-index: 10;
+    }
+    header h1 {
+      font-size: 32px;
+      color: #ffcc00;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+    }
+    header p {
+      font-size: 16px;
+      color: #ddd;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1300px;
+      margin: 30px auto;
+      padding: 0 10px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      margin: 40px 0 25px;
+      color: #ffcc00;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background: #e60000;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: rgba(20, 20, 30, 0.85);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      padding: 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid #444;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #ffcc00;
+      box-shadow: 0 15px 40px rgba(255, 204, 0, 0.2);
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card h3 {
+      font-size: 20px;
+      margin: 15px 0 8px;
+      color: #ffcc00;
+      font-weight: 700;
+    }
+    .features {
+      font-size: 14px;
+      color: #aaa;
+      margin: 12px 0;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .price {
+      font-size: 24px;
+      color: #ffcc00;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .btn {
+      background: linear-gradient(90deg, #e60000, #b30000);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+      transition: 0.4s;
+    }
+    .btn:hover {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-content {
+      background: rgba(30, 30, 50, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 550px;
+      text-align: center;
+      border: 2px solid #ffcc00;
+      box-shadow: 0 0 40px rgba(255, 204, 0, 0.3);
+    }
+    .modal-content h3 {
+      color: #ffcc00;
+      margin-bottom: 15px;
+    }
+    .modal-content p {
+      color: #ddd;
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .modal-content p b {
+      color: #ffcc00;
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 30px;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: #ffcc00;
+    }
+
+    .payment-form {
+      display: grid;
+      gap: 12px;
+    }
+    .payment-form input, .payment-form button {
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .payment-form input {
+      background: #333;
+      color: #fff;
+    }
+    .payment-form input::placeholder {
+      color: #aaa;
+    }
+    .payment-form input[type="file"] {
+      background: #222;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background: #e60000;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    /* --- رسالة بعد الإرسال --- */
+    .success-message {
+      display: none;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 1px dashed #ffcc00;
+    }
+    .success-message p {
+      font-size: 17px;
+      color: #ffcc00;
+      line-height: 1.8;
+    }
+    .success-message a {
+      color: #ffcc00;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* --- تواصل --- */
+    .contact {
+      text-align: center;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      max-width: 500px;
+    }
+    .contact h3 {
+      color: #ffcc00;
+      margin-bottom: 15px;
+    }
+    .contact p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .contact a {
+      color: #ffcc00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      font-size: 14px;
+      margin-top: 60px;
+      border-top: 1px solid #444;
+    }
+    footer b {
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="alert-bar">
+    <span>🔥 جديد: حسابات PES 2025 مع توقيع رونالدو متوفرة الآن! - يتم تحديث الحسابات كل يوم! - الدفع عبر فودافون كاش فقط: 01203294156 🔥</span>
+  </div>
+
+  <header>
+    <h1>⚽ حسابات PES الأصلية</h1>
+    <p>جودة عالية - شحن فوري - ضمان 24 ساعة</p>
+  </header>
+
+  <div class="container">
+    <h2>🔥 الحسابات المتاحة الآن</h2>
+    <div class="products">
+      <div class="card">
+        <img src="images/account1.jpg" alt="حساب PES VIP">
+        <h3>حساب PES 2025 - VIP</h3>
+        <div class="features">
+          • عملات غير محدودة<br>
+          • فريق الأحلام<br>
+          • لا إعلانات
+        </div>
+        <div class="price">150 جنيه</div>
+        <button class="btn" onclick="showPay('حساب PES 2025 - VIP', 150)">شراء الآن</button>
+      </div>
+
+      <div class="card">
+        <img src="images/account2.jpg" alt="حساب رونالدو">
+        <h3>حساب LEGEND - رونالدو</h3>
+        <div class="features">
+          • توقيع CR7 مجاناً<br>
+          • 500 ألف عملة<br>
+          • دعم فوري
+        </div>
+        <div class="price">250 جنيه</div>
+        <button class="btn" onclick="showPay('حساب LEGEND - رونالدو', 250)">شراء الآن</button>
+      </div>
+
+      <div class="card">
+        <img src="images/account3.jpg" alt="حساب ULTIMATE">
+        <h3>حساب ULTIMATE 2025</h3>
+        <div class="features">
+          • 1 مليون عملة<br>
+          • جميع النجوم<br>
+          • شحن فوري
+        </div>
+        <div class="price">350 جنيه</div>
+        <button class="btn" onclick="showPay('حساب ULTIMATE 2025', 350)">شراء الآن</button>
+      </div>
+    </div>
+
+    <!-- نافذة الدفع -->
+    <div id="payModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closePay()">&times;</span>
+        <h3>💳 أكمل عملية الشراء</h3>
+        <p>قم بالتحويل إلى: <b>فودافون كاش 01203294156</b></p>
+
+        <form class="payment-form" onsubmit="sendOrder(); return false;">
+          <input type="text" id="productName" placeholder="اسم الحساب" readonly>
+          <input type="text" id="productPrice" placeholder="المبلغ" readonly>
+          <input type="email" id="userEmail" placeholder="بريدك الإلكتروني" required>
+          <input type="text" id="userPhone" placeholder="رقم واتساب للتواصل" required>
+          <input type="file" id="screenshot" accept="image/*" placeholder="ارفع سكرين التحويل" required>
+          <button type="submit" class="btn submit-btn">إرسال الطلب</button>
+        </form>
+
+        <!-- رسالة النجاح -->
+        <div id="successMsg" class="success-message">
+          <p>
+            ✅ تم استلام طلبك بنجاح!<br>
+            <strong>يرجى الاتصال بنا على تيليجرام</strong> لاستلام حسابك.<br>
+            <a href="https://t.me/Peace6461">@Peace6461</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- تواصل -->
+    <div class="contact">
+      <h3>📞 تواصل معنا</h3>
+      <p>تليجرام: <a href="https://t.me/Peace6461">@Peace6461</a></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 - جميع الحقوق محفوظة | الدفع لفودافون كاش: <b>01203294156</b>
+  </footer>
+
+  <script>
+    function showPay(name, price) {
+      document.getElementById('productName').value = name;
+      document.getElementById('productPrice').value = price + ' جنيه';
+      document.getElementById('payModal').style.display = 'flex';
+      document.getElementById('successMsg').style.display = 'none'; // إخفاء الرسالة
+    }
+
+    function closePay() {
+      document.getElementById('payModal').style.display = 'none';
+    }
+
+    function sendOrder() {
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      const email = document.getElementById('userEmail').value;
+      const phone = document.getElementById('userPhone').value;
+      const file = document.getElementById('screenshot').files[0];
+
+      if (!file) {
+        alert("من فضلك ارفع سكرين للتحويل.");
+        return;
+      }
+
+      // إظهار رسالة الاتصال بالتليجرام
+      document.getElementById('successMsg').style.display = 'block';
+      document.querySelector('.payment-form').style.display = 'none';
+
+      alert(
+        `✅ تم استلام طلبك!\n\n` +
+        `الحساب: ${name}\n` +
+        `المبلغ: ${price}\n` +
+        `البريد: ${email}\n` +
+        `الواتساب: ${phone}\n\n` +
+        `تم رفع السكرين بنجاح.\n` +
+        `يرجى التواصل معنا على تيليجرام لاستلام الحساب.`
+      );
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('payModal');
+      if (event.target == modal) {
+        closePay();
+      }
+    }
+  </script>
+
+</body>
+</html>
